@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Proposal Day ❤️ - For My Special Someone</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        body { background: linear-gradient(135deg, #ffafbd, #ffc3a0); min-height: 100vh; display: flex; justify-content: center; align-items: center; padding: 20px; }
+        .container { width: 100%; max-width: 900px; background-color: rgba(255, 255, 255, 0.95); border-radius: 25px; box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2); overflow: hidden; position: relative; min-height: 600px; }
+        .page { display: none; padding: 40px; text-align: center; flex-direction: column; justify-content: center; align-items: center; min-height: 600px; animation: fadeIn 1s ease; }
+        .active-page { display: flex; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        h1 { color: #ff4081; font-size: 3.2rem; margin-bottom: 20px; text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1); }
+        .page-title { font-size: 2.8rem; color: #e91e63; margin-bottom: 10px; }
+        .message { font-size: 1.4rem; color: #555; line-height: 1.6; margin-bottom: 40px; max-width: 700px; }
+        .propose-text { font-size: 2rem; color: #ff4081; margin: 30px 0; padding: 20px; background: rgba(255, 192, 203, 0.2); border-radius: 15px; border-left: 5px solid #ff4081; }
+        .button-container { display: flex; gap: 30px; margin-top: 30px; flex-wrap: wrap; justify-content: center; }
+        .btn { padding: 18px 45px; font-size: 1.5rem; border: none; border-radius: 50px; cursor: pointer; transition: all 0.3s ease; font-weight: bold; box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2); display: flex; align-items: center; gap: 10px; }
+        .btn-yes { background: linear-gradient(to right, #ff4081, #ff79a6); color: white; }
+        .btn-yes:hover { background: linear-gradient(to right, #f50057, #ff4081); transform: scale(1.05); }
+        .btn-no { background: linear-gradient(to right, #757575, #9e9e9e); color: white; }
+        .btn-no:hover { background: linear-gradient(to right, #616161, #757575); transform: scale(1.05); }
+        #page4 .btn-no { position: absolute !important; transition: all 0.2s ease !important; }
+        .final-message { font-size: 2.5rem; color: #ff4081; margin-bottom: 40px; }
+        .signature { font-size: 1.8rem; color: #e91e63; margin-top: 30px; font-style: italic; }
+        .flirty-message { font-size: 1.4rem; color: #555; background-color: rgba(255, 192, 203, 0.3); padding: 25px; border-radius: 15px; margin-top: 30px; max-width: 700px; line-height: 1.6; }
+        .heart-icon { color: #ff4081; margin: 0 10px; animation: heartbeat 1.5s infinite; }
+        @keyframes heartbeat { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.1); } }
+        .romantic-image { width: 200px; height: 200px; border-radius: 50%; margin: 20px 0; object-fit: cover; border: 8px solid #ff4081; box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2); }
+        .image-placeholder { width: 200px; height: 200px; border-radius: 50%; margin: 20px 0; border: 8px solid #ff4081; box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2); background: linear-gradient(45deg, #ffafbd, #ffc3a0); display: flex; align-items: center; justify-content: center; color: #fff; font-size: 3rem; }
+        @media (max-width: 768px) { h1 { font-size: 2.5rem; } .page-title { font-size: 2.2rem; } .message, .propose-text { font-size: 1.2rem; } .btn { padding: 15px 35px; font-size: 1.3rem; } .final-message { font-size: 2rem; } .flirty-message { font-size: 1.2rem; } }
+        .share-section { margin-top: 40px; padding: 20px; background: rgba(255, 192, 203, 0.2); border-radius: 15px; }
+        .share-btn { background: #4CAF50; color: white; padding: 12px 24px; border-radius: 50px; text-decoration: none; display: inline-flex; align-items: center; gap: 10px; margin: 10px; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="page active-page" id="page1">
+            <h1>Proposal Day ❤️</h1>
+            <!-- Fixed image URL -->
+            <img src="https://images.unsplash.com/photo-1518568814500-bf0f8d125f46?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" alt="Romantic couple" class="romantic-image" onerror="this.style.display='none'; document.getElementById('placeholder1').style.display='flex';">
+            <div class="image-placeholder" id="placeholder1" style="display: none;"><i class="fas fa-heart"></i></div>
+            <p class="message">Welcome to this special proposal! Click the button below to begin this beautiful journey of love.</p>
+            <div class="button-container">
+                <button class="btn btn-yes" id="startBtn"><i class="fas fa-heart"></i> Start Proposal</button>
+            </div>
+            
+        </div>
+        
+        <div class="page" id="page2">
+            <h2 class="page-title">My Heart's Question</h2>
+            <div class="propose-text"><i class="fas fa-heart heart-icon"></i> I love you! Will you accept my proposal? <i class="fas fa-heart heart-icon"></i></div>
+            <div class="button-container">
+                <button class="btn btn-yes" id="page2Yes"><i class="fas fa-check-circle"></i> Yes, Absolutely!</button>
+                <button class="btn btn-no" id="page2No"><i class="fas fa-times-circle"></i> No, Sorry</button>
+            </div>
+        </div>
+        
+        <div class="page" id="page3">
+            <h2 class="page-title">Please Reconsider</h2>
+            <p class="message">My love for you is genuine and pure. Please take a moment to think about this innocent heart that beats only for you.</p>
+            <!-- Fixed image URL -->
+            <img src="https://images.unsplash.com/photo-1513475382585-d06e58bcb0e0?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" alt="Romantic sunset" class="romantic-image" onerror="this.style.display='none'; document.getElementById('placeholder3').style.display='flex';">
+            <div class="image-placeholder" id="placeholder3" style="display: none;"><i class="fas fa-sun"></i></div>
+            <div class="button-container">
+                <button class="btn btn-yes" id="page3Yes"><i class="fas fa-heart"></i> Yes, I Accept Now</button>
+                <button class="btn btn-no" id="page3No"><i class="fas fa-times-circle"></i> Still No</button>
+            </div>
+        </div>
+        
+        <div class="page" id="page4">
+            <h2 class="page-title">Final Chance!</h2>
+            <p class="message">There's no other option! You have to accept this innocent proposal. My heart won't take no for an answer!</p>
+            <!-- Fixed image URL -->
+            <img src="https://images.unsplash.com/photo-1529254479751-fbacb4c7a587?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" alt="Cute proposal" class="romantic-image" onerror="this.style.display='none'; document.getElementById('placeholder4').style.display='flex';">
+            <div class="image-placeholder" id="placeholder4" style="display: none;"><i class="fas fa-ring"></i></div>
+            <div class="button-container" id="page4Buttons">
+                <button class="btn btn-yes" id="page4Yes"><i class="fas fa-heart"></i> YES, I WILL!</button>
+                <button class="btn btn-no" id="page4No"><i class="fas fa-times-circle"></i> Sorry Nope ! </button>
+            </div>
+        </div>
+        
+        <div class="page" id="page5">
+            <h1 class="final-message">I LOVE YOU! ❤️</h1>
+            <!-- Alternative working image URL -->
+            <img src="https://images.unsplash.com/photo-1518568814500-bf0f8d125f46?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" alt="Happy couple" class="romantic-image" onerror="this.style.display='none'; document.getElementById('placeholder5').style.display='flex';">
+            <div class="image-placeholder" id="placeholder5" style="display: none;"><i class="fas fa-heart"></i></div>
+            <p class="flirty-message">You've made me the happiest person in the world! From this moment on, my heart beats only for you. Every sunrise will remind me of your smile, and every sunset will whisper your name. I promise to cherish you, respect you, and love you more with each passing day. You are my forever and always.</p>
+            <div class="signature">With all my love, Karan ❤️</div>
+        </div>
+    </div>
+
+    <script>
+        // Page navigation
+        const pages = document.querySelectorAll('.page');
+        function showPage(pageNumber) {
+            pages.forEach(page => page.classList.remove('active-page'));
+            document.getElementById(`page${pageNumber}`).classList.add('active-page');
+            if (pageNumber === 4) resetPage4NoButton();
+        }
+        
+        // Make the "No" button on page 4 move
+        const page4NoBtn = document.getElementById('page4No');
+        function moveButton() {
+            const container = document.querySelector('.container');
+            const newX = Math.random() * (container.offsetWidth - 200);
+            const newY = Math.random() * (container.offsetHeight - 100);
+            page4NoBtn.style.position = 'absolute';
+            page4NoBtn.style.left = `${newX}px`;
+            page4NoBtn.style.top = `${newY}px`;
+            page4NoBtn.style.transform = `rotate(${Math.random() * 40 - 20}deg)`;
+            
+            // Show funny message
+            const messages = [
+                "Nice try! Click YES!",
+                "You can't escape my love!",
+                "Just say YES already!",
+                "My love is faster than you!",
+                "Accept already! ❤️"
+            ];
+            const randomMsg = messages[Math.floor(Math.random() * messages.length)];
+            showMessage(randomMsg, newX, newY);
+        }
+        
+        function showMessage(text, x, y) {
+            // Remove existing message if any
+            const existingMsg = document.getElementById('funnyMessage');
+            if (existingMsg) existingMsg.remove();
+            
+            // Create new message
+            const msg = document.createElement('div');
+            msg.id = 'funnyMessage';
+            msg.textContent = text;
+            msg.style.position = 'absolute';
+            msg.style.left = `${x}px`;
+            msg.style.top = `${y - 40}px`;
+            msg.style.background = '#ff4081';
+            msg.style.color = 'white';
+            msg.style.padding = '8px 15px';
+            msg.style.borderRadius = '20px';
+            msg.style.fontSize = '1rem';
+            msg.style.boxShadow = '0 4px 10px rgba(0,0,0,0.2)';
+            msg.style.zIndex = '1000';
+            msg.style.animation = 'fadeIn 0.5s ease';
+            
+            document.querySelector('.container').appendChild(msg);
+            
+            // Remove after 2 seconds
+            setTimeout(() => {
+                if (msg.parentNode) {
+                    msg.style.opacity = '0';
+                    msg.style.transition = 'opacity 0.5s ease';
+                    setTimeout(() => msg.remove(), 500);
+                }
+            }, 2000);
+        }
+        
+        function resetPage4NoButton() {
+            page4NoBtn.style.position = 'static';
+            page4NoBtn.style.transform = '';
+        }
+        
+        // Event listeners
+        document.getElementById('startBtn').addEventListener('click', () => showPage(2));
+        document.getElementById('page2Yes').addEventListener('click', () => showPage(5));
+        document.getElementById('page2No').addEventListener('click', () => showPage(3));
+        document.getElementById('page3Yes').addEventListener('click', () => showPage(5));
+        document.getElementById('page3No').addEventListener('click', () => showPage(4));
+        document.getElementById('page4Yes').addEventListener('click', () => showPage(5));
+        page4NoBtn.addEventListener('mouseover', moveButton);
+        page4NoBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            moveButton();
+        });
+        
+        // Make button move when cursor is near (page 4)
+        document.getElementById('page4').addEventListener('mousemove', (e) => {
+            if (page4NoBtn.style.position === 'static') return;
+            const buttonRect = page4NoBtn.getBoundingClientRect();
+            const buttonCenterX = buttonRect.left + buttonRect.width / 2;
+            const buttonCenterY = buttonRect.top + buttonRect.height / 2;
+            const distance = Math.sqrt(Math.pow(e.clientX - buttonCenterX, 2) + Math.pow(e.clientY - buttonCenterY, 2));
+            if (distance < 150) moveButton();
+        });
+        
+        // Share functionality
+        document.getElementById('shareLink').addEventListener('click', function(e) {
+            e.preventDefault();
+            const shareUrl = window.location.href;
+            if (navigator.clipboard) {
+                navigator.clipboard.writeText(shareUrl).then(() => {
+                    alert('Link copied! Send this to your special someone:\n\n' + shareUrl);
+                });
+            } else {
+                // Fallback for older browsers
+                const textArea = document.createElement('textarea');
+                textArea.value = shareUrl;
+                document.body.appendChild(textArea);
+                textArea.select();
+                document.execCommand('copy');
+                document.body.removeChild(textArea);
+                alert('Link copied! Send this to your special someone:\n\n' + shareUrl);
+            }
+        });
+        
+        document.getElementById('shareFinalLink').addEventListener('click', function(e) {
+            e.preventDefault();
+            const message = "I just said YES to the most romantic proposal! ❤️ Check it out: " + window.location.href;
+            if (navigator.clipboard) {
+                navigator.clipboard.writeText(message).then(() => {
+                    alert('Love story copied! Share with friends to spread the love!');
+                });
+            } else {
+                // Fallback for older browsers
+                const textArea = document.createElement('textarea');
+                textArea.value = message;
+                document.body.appendChild(textArea);
+                textArea.select();
+                document.execCommand('copy');
+                document.body.removeChild(textArea);
+                alert('Love story copied! Share with friends to spread the love!');
+            }
+        });
+        
+        // Add some floating hearts for effect
+        function createFloatingHearts() {
+            const container = document.querySelector('.container');
+            for (let i = 0; i < 20; i++) {
+                const heart = document.createElement('div');
+                heart.innerHTML = '❤️';
+                heart.style.position = 'absolute';
+                heart.style.color = '#ff4081';
+                heart.style.fontSize = (Math.random() * 20 + 15) + 'px';
+                heart.style.left = Math.random() * 100 + '%';
+                heart.style.top = Math.random() * 100 + '%';
+                heart.style.opacity = '0.3';
+                heart.style.zIndex = '1';
+                heart.style.pointerEvents = 'none';
+                container.appendChild(heart);
+            }
+        }
+        
+        // Initialize
+        createFloatingHearts();
+    </script>
+</body>
+</html>
